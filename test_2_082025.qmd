@@ -1,0 +1,293 @@
+---
+title: "Data Visualization for Exploratory Data Analysis"
+author: "<br><br><span style='font-size:25px;'><strong>Lesley Chapman Hannah, Ph.D., M.S.</strong></span><br>College of Graduate Studies<br>Northeast Ohio Medical University"
+
+format: 
+  revealjs:
+    #theme: solarized
+    css: style.css
+    slide-number: true
+    chalkboard: 
+      buttons: false
+    preview-links: auto
+    logo: images/Flame.jpg
+    #css: styles.css
+    
+---
+
+
+## <span style="font-size:80%">Exploratory Data Analysis (EDA) in Biomedical Research</span> {.smaller}
+
+- exploratory Data Analysis (EDA) : key step after data collection and preprocessing that helps researchers understand the structure, quality, and key patterns in a dataset 
+- step that precedes formal statistical modeling or hypothesis testing
+EDA supports hypothesis generation and feature selection
+
+::: footer
+
+:::
+
+## <span style="font-size:80%">Main Goals of EDA</span> {.smaller}
+
+- increase insight into the dataset’s structure and contents
+- visualize relationships between variables (e.g., exposures and outcomes)
+- detect outliers and anomalies that might bias analyses
+- inform model selection and development by identifying relevant predictors
+- extract and create biologically relevant variables
+
+::: footer
+
+:::
+
+## <span style="font-size:80%">EDA Analytical Workflow</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+- **distinguish attributes**: Identify variable types (categorical, continuous, temporal, derived)
+- **univariate analysis**: Examine individual variable distributions
+- **bivariate analysis**: Evaluate pairwise relationships and interactions
+
+:::
+
+::: {.column width="50%"}
+![](images/figure_1.png){.border .border-thick}
+
+:::
+
+<span style="font-size:50%">Ghosh, A., et. al. Visual Informatics 2, 235–253 (2018). https://doi.org/10.1016/j.visinf.2018.12.004</span>
+:::
+::: footer
+:::
+
+
+## <span style="font-size:80%">Univariate EDA</span> {.smaller}
+
+- univariate EDA plots: detect artifacts from workflow by characterizing distributional shape and typical ranges
+
+Key Checks:
+
+- skewness and multimodality (suggesting mixture populations or unit problems)
+- out-of-range or implausible values
+- need for transformation (e.g., log scale for biomarkers) 
+
+::: footer
+
+:::
+
+
+## <span style="font-size:80%">Univariate EDA</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+- systolic blood pressure reflects arterial pressure during cardiac contraction and is constrained by cardiovascular physiology
+- adult values typically fall within a limited range [normal: ~90–120 mmHg]
+
+
+:::
+
+::: {.column width="50%"}
+![](images/systolic_bp_density_plausibility.png){.border .border-thick}
+
+:::
+
+:::
+::: footer
+:::
+
+
+## <span style="font-size:80%">Univariate EDA</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+- density plot : displays values cluster around expected physiological ranges
+- dashed lines mark clinically meaningful thresholds, providing biological context rather than statistical cutoffs.
+- extreme low or high values (e.g., 40, 260, 300 mmHg) stand out as implausible measurements
+
+
+
+:::
+
+::: {.column width="50%"}
+![](images/systolic_bp_density_plausibility.png){.border .border-thick}
+
+:::
+
+:::
+::: footer
+:::
+
+
+
+
+## <span style="font-size:80%">Bivariate Analysis</span> {.smaller}
+
+- bivariate EDA evaluates confounding, interaction, subgroup structure, nonlinear constraints, and data artifacts
+- bivariate EDA displays pairs of variables that exhibit relationships that make biological sense
+- interactions can arise from interacting biological systems and clinical contained  by diagnostic categories and measurement workflows
+
+::: footer
+
+:::
+
+
+## <span style="font-size:80%">Bivariate Analysis</span> {.smaller}
+
+Key Checks
+
+- trend form (linear vs nonlinear)
+- heterogeneity by subgroup (effect modification)
+- clustering by site or diagnosis (cohort structure)
+- missingness that depends on another variable
+
+
+::: footer
+
+:::
+
+
+## <span style="font-size:80%">Bivariate Analysis</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+Example
+
+- systolic blood pressure are linked through well-established cardiometabolic mechanisms
+- simulated dataset with distinct treatment groups$\rightarrow$ patients are grouped into clinically meaningful diagnostic categories—control, hypertension, and diabetes
+- measurements are collected across multiple sites [data] heterogeneity in clinical practice and patient populations
+
+
+:::
+
+::: {.column width="50%"}
+![](images/bmi_vs_systolic_bp_by_diagnosis.png){.border .border-thick}
+
+:::
+
+:::
+::: footer
+:::
+
+
+
+## <span style="font-size:80%">Bivariate Analysis</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+Example
+
+- scatterplot:  functional relationship between BMI and blood pressure 
+- note: individual points allow detection of impossible or implausible combinations
+
+  - e.x.:  extremely low blood pressure at very high BMI
+- sparse regions and vertical gaps : missingness that might depend on another variable
+  - e.x.: systolic blood pressure being absent for certain BMI ranges or diagnoses
+
+
+
+:::
+
+::: {.column width="50%"}
+![](images/bmi_vs_systolic_bp_by_diagnosis.png){.border .border-thick}
+
+:::
+
+:::
+::: footer
+:::
+
+
+## <span style="font-size:80%">EDA Analytical Workflow</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+- **detect aberrant & missing values**: Identify implausible values, missingness patterns, and recording artifacts
+- **detect outliers**: Distinguish biologically meaningful extremes from data errors
+- **feature engineering**: Transform, combine, or derive variables based on observed structure
+
+:::
+
+::: {.column width="50%"}
+![](images/figure_2.png){.border .border-thick}
+
+:::
+<span style="font-size:50%">YGhosh, A., et. al. Visual Informatics 2, 235–253 (2018).</span>
+:::
+::: footer
+:::
+
+
+## <span style="font-size:80%">Feature Engineering</span> {.smaller}
+
+- feature engineering converts raw data into structured variables that preserve biological meaning and reduces redundancy
+
+Rationale for feature engineering:
+
+- raw variables  with skewed or uneven distributions
+- encoding  nonlinear risk relationships
+- simplify interpretation of select variables while retaining biological meaning
+
+
+
+::: footer
+
+:::
+
+## <span style="font-size:80%">Feature Engineering Example: BMI Risk Strata</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+- task: convert raw body mass index (BMI) values to show risk in clinically defined thresholds
+- BMI is measured on a continuous scale however depending on the research question or clinical reasoning one might need to operate on thresholds:
+  - < 18.5 $\rightarrow$ underweight
+  - 18.5–24.9 $\rightarrow$  normal
+  - 25–29.9 $\rightarrow$  overweight
+  - ≥ 30 $\rightarrow$  obese
+
+
+:::
+
+::: {.column width="50%"}
+![](images/bmi_distribution_histogram.png){.border .border-thick}
+
+:::
+
+:::
+::: footer
+:::
+
+## <span style="font-size:80%">Feature Engineering Example: BMI Risk Strata</span> {.smaller}
+
+::: columns
+::: {.column width="50%"}
+- engineered features aligns the data with clinical thresholds
+- supports cohort stratification if needed for downstream analysis
+- helps preserve variance within the data - absorbs high-frequency noise that might inflate apparent variance without adding signal
+
+
+
+:::
+
+::: {.column width="50%"}
+![](images/bmi_category_counts.png){.border .border-thick}
+
+:::
+
+:::
+::: footer
+:::
+
+
+
+
+## <span style="font-size:80%">Summary</span> {.smaller}
+
+- exploratory data analysis (EDA) is a critical step following data collection and preprocessing that characterizes data structure, quality, and limitations prior to modeling
+- EDA uses visualization to reveal distributional shape, plausible ranges, outliers, and artifacts introduced by biological processes and clinical workflows
+- visualization supports distinguishing biologically meaningful extremes from recording errors or workflow artifacts
+
+
+
+::: footer
+
+:::
+
+
